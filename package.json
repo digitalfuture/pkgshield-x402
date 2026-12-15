@@ -1,0 +1,17 @@
+{
+  "name": "pkgshield-x402",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Supply-chain CVE, malware (Google OSV), typosquatting, install-script & license auditor for npm and PyPI packages via x402 (Base USDC), Self-Serve USDC API Keys, and Remote MCP.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/run.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

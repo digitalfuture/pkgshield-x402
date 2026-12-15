@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.digitalfuture/pkgshield-x402",
+  "title": "PkgShield — npm & PyPI Supply-Chain Security API",
+  "description": "Supply-chain CVE, malware (OSV), typosquatting & license auditor for npm/PyPI (x402 + MCP).",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/digitalfuture/pkgshield-x402",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pkgshield.pulauberapi.workers.dev/mcp"
+    }
+  ]
+}
