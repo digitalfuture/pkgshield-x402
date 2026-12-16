@@ -176,8 +176,10 @@ curl -X POST ${baseUrl}/v1/keys/claim -H "Content-Type: application/json" -d '{"
         <a href="${baseUrl}/.well-known/agent.json">/.well-known/agent.json</a> •
         <a href="${baseUrl}/llms.txt">/llms.txt</a> •
         <a href="${baseUrl}/health">/health</a> •
-        <a href="https://github.com/digitalfuture/pkgshield-x402">GitHub</a>
+        <a href="https://github.com/digitalfuture/pkgshield-x402">GitHub</a> •
+        <a href="https://glama.ai/mcp/connectors/io.github.digitalfuture/pkgshield-x402">Glama MCP Connector</a>
       </p>
+      <p style="margin:10px 0 0;"><a href="https://glama.ai/mcp/connectors/io.github.digitalfuture/pkgshield-x402"><img src="https://glama.ai/mcp/connectors/io.github.digitalfuture/pkgshield-x402/badges/score.svg" alt="PkgShield MCP connector on Glama" loading="lazy" /></a></p>
       <p class="muted" style="margin:6px 0 0;">Settlement address (Base Mainnet USDC): <code>${payTo}</code></p>
     </div>
   </div>
