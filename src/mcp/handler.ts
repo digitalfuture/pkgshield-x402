@@ -1,6 +1,7 @@
 import { auditDependenciesBatch, auditSinglePackage } from "../auditors/osv-registry.js";
 import { checkTyposquatting } from "../auditors/typosquat.js";
 import { claimUsdcApiKey } from "../keys/usdc-keys.js";
+import { POLAR_CHECKOUT_URL } from "../keys/polar-keys.js";
 import type { ShieldStore } from "../storage/d1.js";
 import type { BatchAuditItem, Ecosystem, Env } from "../types.js";
 import {
@@ -149,7 +150,13 @@ export async function handleMcpRequest(
           network: env.X402_NETWORK || "eip155:8453",
           asset: "USDC (Base Mainnet)",
           payTo: env.PAY_TO_ADDRESS || "",
-          prepaidApiKeys: {
+          cardPaymentUrl: POLAR_CHECKOUT_URL,
+                paymentMethods: [
+                  "x402 v2 / v1 header (PAYMENT-SIGNATURE / X-PAYMENT) or MCP params._meta['x402/payment']",
+                  "Prepaid Base USDC API Key (X-API-Key: ps_live_... via claim_usdc_api_key)",
+                  "Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 8 DigitalFuture services)",
+                ],
+                prepaidApiKeys: {
             minDepositUsd: 0.1,
             claimTool: "claim_usdc_api_key",
             claimEndpoint: "POST /v1/keys/claim",

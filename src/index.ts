@@ -1,6 +1,7 @@
 import { auditDependenciesBatch, auditSinglePackage } from "./auditors/osv-registry.js";
 import { checkTyposquatting } from "./auditors/typosquat.js";
 import { claimUsdcApiKey, extractApiKey, lookupApiKeyBalance } from "./keys/usdc-keys.js";
+import { D1PolarBillingStore, isPolarApiKey, resolvePolarApiKey } from "./keys/polar-keys.js";
 import { handleMcpRequest } from "./mcp/handler.js";
 import { getStore } from "./storage/d1.js";
 import type { BatchAuditItem, Ecosystem, Env } from "./types.js";
@@ -234,9 +235,19 @@ export async function handleRequest(
   if (request.method === "GET" && path === "/v1/keys/balance") {
     const apiKey = extractApiKey(request);
     if (!apiKey) {
-      return jsonRes({ error: "Provide X-API-Key: ps_live_... or Authorization: Bearer ps_live_..." }, 401);
+      return jsonRes({ error: "Provide X-API-Key: ps_live_... or DF_LIVE_-... or Authorization: Bearer ps_live_..." }, 401);
     }
-    const rec = await lookupApiKeyBalance(apiKey, store);
+    let rec = null;
+    if (isPolarApiKey(apiKey)) {
+      const billingStore = env.BILLING_DB ? new D1PolarBillingStore(env.BILLING_DB) : store;
+      const resolved = await resolvePolarApiKey(apiKey, billingStore, fetchFn);
+      if (!resolved.ok || !resolved.record) {
+        return jsonRes({ error: "API key not found or inactive.", reason: resolved.reason || "api_key_invalid" }, 404);
+      }
+      rec = resolved.record;
+    } else {
+      rec = await lookupApiKeyBalance(apiKey, store);
+    }
     if (!rec) return jsonRes({ error: "API key not found" }, 404);
     await store.recordMetric("/v1/keys/balance", "free");
     return jsonRes({

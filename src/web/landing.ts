@@ -125,6 +125,16 @@ export function renderLandingHtml(baseUrl: string, env: Env): string {
   <div class="wrap">
     <h1>PkgShield</h1>
     <p class="sub">Pre-install <strong>supply-chain security auditor</strong> for coding AI agents (Cursor, Claude Code, Codex, Devin). Catches <strong>Google OSV CVEs &amp; MAL-* malware</strong>, <strong>typosquatting / slopsquatting</strong>, dangerous <code>postinstall</code> hooks, and missing licenses on <strong>npm &amp; PyPI</strong> before running install.</p>
+
+    <div style="margin: 20px 0; padding: 18px 20px; border: 1px solid #334155; border-radius: 12px; background: rgba(15, 23, 42, 0.85); color: #e2e8f0;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div style="max-width:560px;">
+          <div style="font-size:16px; font-weight:700; color:#f8fafc; margin-bottom:4px;">Buy Prepaid API Credits by Card ($5 / $10 / $20)</div>
+          <div style="font-size:13px; color:#94a3b8; line-height:1.45;">No crypto wallet needed. Pay with Visa, Mastercard, or Apple Pay via Polar.sh and get an instant <code style="color:#7dd3fc;">X-API-Key: DF_LIVE_-...</code> key valid across all 8 DigitalFuture API &amp; Remote MCP services (1,000–20,000 calls, never expires).</div>
+        </div>
+        <a href="https://buy.polar.sh/polar_cl_FJa66QZyMpP1QpVxGxYcrYiz4Qd4GBmGywNSV1uySi6" target="_blank" rel="noopener" style="display:inline-block; padding:10px 18px; border-radius:8px; background:#38bdf8; color:#0f172a; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap;">Buy Credits by Card →</a>
+      </div>
+    </div>
     <div class="badges">
       <span class="badge">x402 v1/v2 • Base USDC</span>
       <span class="badge">Self-Serve USDC API Keys</span>
