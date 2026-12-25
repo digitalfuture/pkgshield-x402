@@ -1,0 +1,42 @@
+{
+  "title": "PkgShield Supply-Chain Security Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string",
+      "description": "audit (single package CVE/OSV/license/typosquat), typosquat (fast offline spoofing check), or batch (up to 25 packages).",
+      "enum": ["audit", "typosquat", "batch"],
+      "default": "audit",
+      "editor": "select"
+    },
+    "ecosystem": {
+      "title": "Ecosystem",
+      "type": "string",
+      "description": "Package registry ecosystem.",
+      "enum": ["npm", "pypi"],
+      "default": "npm",
+      "editor": "select"
+    },
+    "name": {
+      "title": "Package Name",
+      "type": "string",
+      "description": "Package name for 'audit' or 'typosquat' (e.g. 'lodash', 'lodahs', 'requests').",
+      "editor": "textfield",
+      "prefill": "lodahs"
+    },
+    "version": {
+      "title": "Version (Optional)",
+      "type": "string",
+      "description": "Optional specific version to check against OSV advisories.",
+      "editor": "textfield"
+    },
+    "packages": {
+      "title": "Packages (for batch)",
+      "type": "array",
+      "description": "Array of { name, version? } objects for action='batch'.",
+      "editor": "json"
+    }
+  }
+}
