@@ -151,10 +151,24 @@ export async function handleMcpRequest(
           asset: "USDC (Base Mainnet)",
           payTo: env.PAY_TO_ADDRESS || "",
           cardPaymentUrl: POLAR_CHECKOUT_URL,
+                storefronts: {
+                  "agensiSkill": {
+                    "name": "npm and PyPI Supply-Chain Security Guard",
+                    "priceUsd": 5,
+                    "url": "https://www.agensi.io/skills/npm-and-pypi-supply-chain-security-guard"
+                  },
+                  "agensiBundle": {
+                    "name": "Complete AI Agent Security & SEC Data Bundle",
+                    "priceUsd": 15,
+                    "savingsPct": 29,
+                    "url": "https://www.agensi.io/bundles/complete-ai-agent-security-sec-data-bundle"
+                  },
+                  "creatorStorefront": "https://www.agensi.io/creators/digitalfuture"
+                },
                 paymentMethods: [
                   "x402 v2 / v1 header (PAYMENT-SIGNATURE / X-PAYMENT) or MCP params._meta['x402/payment']",
                   "Prepaid Base USDC API Key (X-API-Key: ps_live_... via claim_usdc_api_key)",
-                  "Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 8 DigitalFuture services)",
+                  `Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 8 DigitalFuture services)`,
                 ],
                 prepaidApiKeys: {
             minDepositUsd: 0.1,

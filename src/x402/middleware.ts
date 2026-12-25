@@ -117,6 +117,20 @@ export function buildPaymentRequiredPayload(
       mcpTool: "claim_usdc_api_key",
       header: "X-API-Key: ps_live_...",
       cardCheckout: buildPolarCardCheckoutInfo(),
+      storefronts: {
+        "agensiSkill": {
+          "name": "npm and PyPI Supply-Chain Security Guard",
+          "priceUsd": 5,
+          "url": "https://www.agensi.io/skills/npm-and-pypi-supply-chain-security-guard"
+        },
+        "agensiBundle": {
+          "name": "Complete AI Agent Security & SEC Data Bundle",
+          "priceUsd": 15,
+          "savingsPct": 29,
+          "url": "https://www.agensi.io/bundles/complete-ai-agent-security-sec-data-bundle"
+        },
+        "creatorStorefront": "https://www.agensi.io/creators/digitalfuture"
+      },
     },
     extensions: {
       bazaar: {
