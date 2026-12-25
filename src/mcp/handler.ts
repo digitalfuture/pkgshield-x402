@@ -15,12 +15,15 @@ const PROTOCOL_VERSION = "2025-03-26";
 export const MCP_TOOLS = [
   {
     name: "pkgshield_info",
+    title: "PkgShield Info & Pricing",
     description:
       "Free discovery tool returning PkgShield supply-chain security capabilities, Base USDC x402 / prepaid API key pricing, and supported npm/PyPI checks.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { title: "PkgShield Info & Pricing", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: "claim_usdc_api_key",
+    title: "Claim Prepaid Base USDC API Key",
     description:
       "Free tool to claim or top up a self-serve prepaid API key from a Base Mainnet USDC transfer (>= $0.10 USDC). Lets Cursor/Claude Code/Codex call paid package audit tools without an x402 wallet.",
     inputSchema: {
@@ -31,9 +34,11 @@ export const MCP_TOOLS = [
         apiKey: { type: "string", description: "Optional existing ps_live_... API key to top up" },
       },
     },
+    annotations: { title: "Claim Prepaid Base USDC API Key", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   {
     name: "audit_package",
+    title: "Audit npm/PyPI Package Security",
     description:
       "Paid ($0.002 USDC via x402 or X-API-Key). Deep supply-chain audit of an npm or PyPI package before installing: live Google OSV CVEs & MAL-* malware check, typosquatting, npm install hooks, age, and license.",
     inputSchema: {
@@ -45,9 +50,11 @@ export const MCP_TOOLS = [
         version: { type: "string", description: "Optional specific version to audit (e.g. '1.7.0')" },
       },
     },
+    annotations: { title: "Audit npm/PyPI Package Security", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
   {
     name: "audit_dependencies_batch",
+    title: "Batch Audit Dependencies (Up to 25)",
     description:
       "Paid ($0.003 USDC via x402 or X-API-Key). Batch supply-chain CVE, malware (OSV) & typosquatting audit for up to 25 npm/PyPI dependencies at once.",
     inputSchema: {
@@ -69,9 +76,11 @@ export const MCP_TOOLS = [
         },
       },
     },
+    annotations: { title: "Batch Audit Dependencies (Up to 25)", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   },
   {
     name: "check_typosquatting",
+    title: "Check Package Typosquatting",
     description:
       "Paid ($0.001 USDC via x402 or X-API-Key). Ultra-fast deterministic typosquatting, combosquatting & homoglyph spoofing check against top npm/PyPI targets before installing.",
     inputSchema: {
@@ -82,6 +91,7 @@ export const MCP_TOOLS = [
         name: { type: "string", description: "Package name to verify" },
       },
     },
+    annotations: { title: "Check Package Typosquatting", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
 ];
 
