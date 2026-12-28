@@ -12,26 +12,36 @@ import {
 
 const PROTOCOL_VERSION = "2025-03-26";
 
+const TOOL_ALIASES: Record<string, string> = {
+  pkgshield_info: "get_pkgshield_info",
+};
+
 export const MCP_TOOLS = [
   {
-    name: "pkgshield_info",
-    title: "PkgShield Info & Pricing",
+    name: "get_pkgshield_info",
+    title: "Get PkgShield Info & Pricing",
     description:
-      "Free discovery tool returning PkgShield supply-chain security capabilities, Base USDC x402 / prepaid API key pricing, and supported npm/PyPI checks.",
+      "Free discovery tool returning PkgShield supply-chain security capabilities, live pricing in Base & Solana USDC (x402 or prepaid API keys), Polar.sh card credits, and storefront links. Returns JSON with service, version, payment, and pricing; never fails on valid JSON-RPC calls.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { title: "PkgShield Info & Pricing", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { title: "Get PkgShield Info & Pricing", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: "claim_usdc_api_key",
     title: "Claim Prepaid Base USDC API Key",
     description:
-      "Free tool to claim or top up a self-serve prepaid API key from a Base Mainnet USDC transfer (>= $0.10 USDC). Lets Cursor/Claude Code/Codex call paid package audit tools without an x402 wallet.",
+      "Free tool to claim or top up a self-serve prepaid API key from a Base Mainnet USDC transfer (>= $0.10 USDC) so Cursor/Claude Code/Codex can call paid package audit tools without an x402 wallet. Returns JSON with ok, apiKey (ps_live_...), and balanceMicroUsdc; returns isError=true if txHash is invalid, already claimed, or below $0.10 USDC.",
     inputSchema: {
       type: "object",
       required: ["txHash"],
       properties: {
-        txHash: { type: "string", description: "Base Mainnet USDC transfer txHash (0x...)" },
-        apiKey: { type: "string", description: "Optional existing ps_live_... API key to top up" },
+        txHash: {
+          type: "string",
+          description: "Base Mainnet 0x transaction hash (66-char hex) of a confirmed USDC transfer (>= $0.10) to PkgShield PAY_TO_ADDRESS.",
+        },
+        apiKey: {
+          type: "string",
+          description: "Optional existing ps_live_... API key to top up instead of issuing a new key.",
+        },
       },
     },
     annotations: { title: "Claim Prepaid Base USDC API Key", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
@@ -40,14 +50,24 @@ export const MCP_TOOLS = [
     name: "audit_package",
     title: "Audit npm/PyPI Package Security",
     description:
-      "Paid ($0.002 USDC via x402 or X-API-Key). Deep supply-chain audit of an npm or PyPI package before installing: live Google OSV CVEs & MAL-* malware check, typosquatting, npm install hooks, age, and license.",
+      "Paid ($0.002 USDC via x402 or X-API-Key). Deep supply-chain audit of an npm or PyPI package before installing: live Google OSV CVEs & MAL-* malware check, typosquatting, npm install hooks, age, and license. Returns JSON with verdict, riskScore (0-100), vulnerabilities, installScripts, typosquatMatches, and license; returns HTTP 402 if unpaid or isError=true on invalid input.",
     inputSchema: {
       type: "object",
       required: ["name"],
       properties: {
-        ecosystem: { type: "string", enum: ["npm", "pypi"], description: "Package registry (default: npm)" },
-        name: { type: "string", description: "Package name (e.g. 'axios', 'requests', 'reqeusts')" },
-        version: { type: "string", description: "Optional specific version to audit (e.g. '1.7.0')" },
+        ecosystem: {
+          type: "string",
+          enum: ["npm", "pypi"],
+          description: "Package registry ecosystem to audit: 'npm' or 'pypi' (default 'npm').",
+        },
+        name: {
+          type: "string",
+          description: "Exact package name to audit (e.g. 'axios', 'requests', 'reqeusts').",
+        },
+        version: {
+          type: "string",
+          description: "Optional specific version string to check in OSV (e.g. '1.7.0').",
+        },
       },
     },
     annotations: { title: "Audit npm/PyPI Package Security", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
@@ -56,7 +76,7 @@ export const MCP_TOOLS = [
     name: "audit_dependencies_batch",
     title: "Batch Audit Dependencies (Up to 25)",
     description:
-      "Paid ($0.003 USDC via x402 or X-API-Key). Batch supply-chain CVE, malware (OSV) & typosquatting audit for up to 25 npm/PyPI dependencies at once.",
+      "Paid ($0.003 USDC via x402 or X-API-Key). Batch supply-chain CVE, malware (OSV), and typosquatting audit for up to 25 npm/PyPI dependencies at once. Returns JSON with totalChecked, overallVerdict, highRiskCount, and results[]; returns HTTP 402 if unpaid or isError=true if packages is empty/invalid.",
     inputSchema: {
       type: "object",
       required: ["packages"],
@@ -64,13 +84,24 @@ export const MCP_TOOLS = [
         packages: {
           type: "array",
           maxItems: 25,
+          description: "Array of up to 25 npm/PyPI package descriptors to audit in a single batch call.",
           items: {
             type: "object",
             required: ["name"],
             properties: {
-              ecosystem: { type: "string", enum: ["npm", "pypi"] },
-              name: { type: "string" },
-              version: { type: "string" },
+              ecosystem: {
+                type: "string",
+                enum: ["npm", "pypi"],
+                description: "Package registry: 'npm' or 'pypi' (default 'npm').",
+              },
+              name: {
+                type: "string",
+                description: "Package name string (e.g. 'lodash', 'requests').",
+              },
+              version: {
+                type: "string",
+                description: "Optional package version string (e.g. '4.17.21').",
+              },
             },
           },
         },
@@ -82,13 +113,20 @@ export const MCP_TOOLS = [
     name: "check_typosquatting",
     title: "Check Package Typosquatting",
     description:
-      "Paid ($0.001 USDC via x402 or X-API-Key). Ultra-fast deterministic typosquatting, combosquatting & homoglyph spoofing check against top npm/PyPI targets before installing.",
+      "Paid ($0.001 USDC via x402 or X-API-Key). Fast deterministic typosquatting, combosquatting & homoglyph spoofing check against top npm/PyPI targets before installing. Returns JSON with verdict, riskScore, and typosquatMatches[]; returns HTTP 402 if unpaid or isError=true on unsupported ecosystem.",
     inputSchema: {
       type: "object",
       required: ["name"],
       properties: {
-        ecosystem: { type: "string", enum: ["npm", "pypi"] },
-        name: { type: "string", description: "Package name to verify" },
+        ecosystem: {
+          type: "string",
+          enum: ["npm", "pypi"],
+          description: "Package registry ecosystem to check against: 'npm' or 'pypi' (default 'npm').",
+        },
+        name: {
+          type: "string",
+          description: "Package name to verify for typosquatting (e.g. 'axois', 'reqeusts').",
+        },
       },
     },
     annotations: { title: "Check Package Typosquatting", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -131,7 +169,7 @@ export async function handleMcpRequest(
     return jsonRpcResult(id, {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: env.APP_NAME || "PkgShield", version: env.APP_VERSION || "0.1.0" },
+      serverInfo: { name: env.APP_NAME || "PkgShield", version: env.APP_VERSION || "0.1.1" },
     });
   }
 
@@ -146,14 +184,16 @@ export async function handleMcpRequest(
 
   if (method === "tools/call") {
     const params = body.params || {};
-    const toolName = String(params.name || "");
+    const rawToolName = String(params.name || "");
+    const toolName = TOOL_ALIASES[rawToolName] ?? rawToolName;
     const args = (params.arguments || {}) as Record<string, unknown>;
 
-    if (toolName === "pkgshield_info") {
-      await store.recordMetric("/mcp#pkgshield_info", "free");
+    if (toolName === "get_pkgshield_info") {
+      await store.recordMetric("/mcp#get_pkgshield_info", "free");
       const info = {
         service: "PkgShield",
-        version: env.APP_VERSION || "0.1.0",
+        version: env.APP_VERSION || "0.1.1",
+        brandPortal: "https://digitalfuture.cloud.run",
         description: "Pre-install supply-chain CVE, malware (OSV), typosquatting & license auditor for npm & PyPI",
         payment: {
           protocol: "x402 v1/v2 or prepaid Base USDC API key",
@@ -172,6 +212,11 @@ export async function handleMcpRequest(
                     "priceUsd": 15,
                     "savingsPct": 29,
                     "url": "https://www.agensi.io/bundles/complete-ai-agent-security-sec-data-bundle"
+                  },
+                  "apifyActor": {
+                    "name": "PkgShield npm/PyPI CVE, Malware & Typosquat Auditor",
+                    "pricePerEventUsd": 0.01,
+                    "url": "https://apify.com/digitalfuture/pkgshield-supply-chain"
                   },
                   "creatorStorefront": "https://www.agensi.io/creators/digitalfuture"
                 },

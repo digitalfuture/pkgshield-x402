@@ -216,11 +216,73 @@ test("MCP tools/list exposes all 5 PkgShield tools and /v1/pkg/typosquat works v
     mockEnv,
     mockFetch
   );
-  const listJson = (await listRes.json()) as { result: { tools: Array<{ name: string }> } };
+  const listJson = (await listRes.json()) as {
+    result: {
+      tools: Array<{
+        name: string;
+        title?: string;
+        annotations?: Record<string, unknown>;
+        inputSchema?: { properties?: Record<string, { description?: string }> };
+      }>;
+    };
+  };
   assert.deepEqual(
     listJson.result.tools.map((t) => t.name),
-    ["pkgshield_info", "claim_usdc_api_key", "audit_package", "audit_dependencies_batch", "check_typosquatting"]
+    ["get_pkgshield_info", "claim_usdc_api_key", "audit_package", "audit_dependencies_batch", "check_typosquatting"]
   );
+  for (const tool of listJson.result.tools) {
+    assert.ok(tool.title && tool.title.length > 0, `Missing title on ${tool.name}`);
+    assert.ok(tool.annotations, `Missing annotations on ${tool.name}`);
+    for (const [propName, propDef] of Object.entries(tool.inputSchema?.properties ?? {})) {
+      assert.ok(
+        propDef.description && propDef.description.length > 5,
+        `Missing description on ${tool.name}.${propName}`
+      );
+    }
+  }
+
+  // Canonical info tool returns brandPortal + live apifyActor
+  const infoRes = await handleRequest(
+    new Request("https://pkgshield.example/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 11,
+        method: "tools/call",
+        params: { name: "get_pkgshield_info", arguments: {} },
+      }),
+    }),
+    mockEnv,
+    mockFetch
+  );
+  assert.equal(infoRes.status, 200);
+  const infoJson = (await infoRes.json()) as { result: { content: Array<{ text: string }> } };
+  const infoPayload = JSON.parse(infoJson.result.content[0].text) as {
+    brandPortal: string;
+    payment: { storefronts: { apifyActor: { url: string } } };
+  };
+  assert.equal(infoPayload.brandPortal, "https://digitalfuture.cloud.run");
+  assert.equal(infoPayload.payment.storefronts.apifyActor.url, "https://apify.com/digitalfuture/pkgshield-supply-chain");
+
+  // Silent backwards-compatibility alias for legacy callers of pkgshield_info
+  const aliasRes = await handleRequest(
+    new Request("https://pkgshield.example/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 12,
+        method: "tools/call",
+        params: { name: "pkgshield_info", arguments: {} },
+      }),
+    }),
+    mockEnv,
+    mockFetch
+  );
+  assert.equal(aliasRes.status, 200);
+  const aliasJson = (await aliasRes.json()) as { result: { content: Array<{ text: string }> } };
+  assert.ok(aliasJson.result.content[0].text.includes("PkgShield"));
 
   const mcpPaid = await handleRequest(
     new Request("https://pkgshield.example/mcp", {

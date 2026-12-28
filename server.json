@@ -3,7 +3,7 @@
   "name": "io.github.digitalfuture/pkgshield-x402",
   "title": "PkgShield — npm & PyPI Supply-Chain Security API",
   "description": "Supply-chain CVE, malware (OSV), typosquatting & license auditor for npm/PyPI (x402 + MCP).",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "url": "https://github.com/digitalfuture/pkgshield-x402",
     "source": "github"
