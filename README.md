@@ -10,6 +10,7 @@
   - **Solana Mainnet (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`):** `5Krb4iAfhSUapx3Bq6P21WDRLGgCkpGPfHMexaM1kqKy`
 - **Apify Store (`$0.01`/audit):** https://apify.com/digitalfuture/pkgshield-supply-chain
 - **Agensi Skill (`$5` / Bundle `$15`):** https://www.agensi.io/skills/npm-and-pypi-supply-chain-security-guard
+- **🚀 30-Second Quickstart (Claude Code, Cursor, LangGraph, OpenAI Agents):** https://github.com/digitalfuture/mcp-x402-quickstart
 <!-- QUICK_PAY_END -->
 
 [![PkgShield MCP on mcprush](https://mcprush.com/badge/pkgshield-npm-pypi-supply-chain-security-api-mcp/score.svg)](https://mcprush.com/to/pkgshield-npm-pypi-supply-chain-security-api-mcp?ref=badge)
