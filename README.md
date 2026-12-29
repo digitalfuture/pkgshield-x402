@@ -12,6 +12,8 @@
 - **Agensi Skill (`$5` / Bundle `$15`):** https://www.agensi.io/skills/npm-and-pypi-supply-chain-security-guard
 <!-- QUICK_PAY_END -->
 
+[![PkgShield MCP on mcprush](https://mcprush.com/badge/pkgshield-npm-pypi-supply-chain-security-api-mcp/score.svg)](https://mcprush.com/to/pkgshield-npm-pypi-supply-chain-security-api-mcp?ref=badge)
+
 Live endpoint: **https://pkgshield.pulauberapi.workers.dev**  
 Remote MCP (Streamable HTTP): **https://pkgshield.pulauberapi.workers.dev/mcp**  
 Official MCP Registry: `io.github.digitalfuture/pkgshield-x402`
