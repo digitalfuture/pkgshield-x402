@@ -213,6 +213,12 @@ export async function handleMcpRequest(
                     "savingsPct": 29,
                     "url": "https://www.agensi.io/bundles/complete-ai-agent-security-sec-data-bundle"
                   },
+                  "agensiCompleteSuite": {
+                    "name": "Complete DigitalFuture AI Agent Suite (7 Pro Skills)",
+                    "priceUsd": 24,
+                    "savingsPct": 44,
+                    "url": "https://www.agensi.io/bundles/complete-digitalfuture-ai-agent-suite-7-pro-skills"
+                  },
                   "apifyActor": {
                     "name": "PkgShield npm/PyPI CVE, Malware & Typosquat Auditor",
                     "pricePerEventUsd": 0.01,
@@ -223,7 +229,7 @@ export async function handleMcpRequest(
                 paymentMethods: [
                   "x402 v2 / v1 (Base USDC eip155:8453 & Solana USDC solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp) via PAYMENT-SIGNATURE / X-PAYMENT or MCP params._meta['x402/payment']",
                   "Prepaid Base USDC API Key (X-API-Key: ps_live_... via claim_usdc_api_key)",
-                  `Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 8 DigitalFuture services)`,
+                  `Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 9 DigitalFuture services)`,
                 ],
                 prepaidApiKeys: {
             minDepositUsd: 0.1,

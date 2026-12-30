@@ -154,6 +154,12 @@ export function buildPaymentRequiredPayload(
           "savingsPct": 29,
           "url": "https://www.agensi.io/bundles/complete-ai-agent-security-sec-data-bundle"
         },
+        "agensiCompleteSuite": {
+          "name": "Complete DigitalFuture AI Agent Suite (7 Pro Skills)",
+          "priceUsd": 24,
+          "savingsPct": 44,
+          "url": "https://www.agensi.io/bundles/complete-digitalfuture-ai-agent-suite-7-pro-skills"
+        },
         "creatorStorefront": "https://www.agensi.io/creators/digitalfuture"
       },
     },
