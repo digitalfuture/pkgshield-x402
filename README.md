@@ -1,5 +1,6 @@
 # PkgShield — Pre-Install Supply-Chain Security API for Coding Agents (`x402` + Remote MCP)
 
+[![PkgShield — Serverdex Report Card](https://serverdex.io/server/io-github-digitalfuture-pkgshield-x402/report-badge.svg)](https://serverdex.io/server/io-github-digitalfuture-pkgshield-x402?utm_source=report-badge)
 
 <!-- QUICK_PAY_START -->
 ## Quick Payment Options (Card or Crypto)
