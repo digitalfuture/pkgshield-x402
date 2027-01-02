@@ -193,7 +193,7 @@ export async function handleMcpRequest(
       const info = {
         service: "PkgShield",
         version: env.APP_VERSION || "0.1.1",
-        brandPortal: "https://digitalfuture.cloud.run",
+        brandPortal: "https://digitalfuture.app",
         description: "Pre-install supply-chain CVE, malware (OSV), typosquatting & license auditor for npm & PyPI",
         payment: {
           protocol: "x402 v1/v2 or prepaid Base USDC API key",

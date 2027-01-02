@@ -262,7 +262,7 @@ test("MCP tools/list exposes all 5 PkgShield tools and /v1/pkg/typosquat works v
     brandPortal: string;
     payment: { storefronts: { apifyActor: { url: string } } };
   };
-  assert.equal(infoPayload.brandPortal, "https://digitalfuture.cloud.run");
+  assert.equal(infoPayload.brandPortal, "https://digitalfuture.app");
   assert.equal(infoPayload.payment.storefronts.apifyActor.url, "https://apify.com/digitalfuture/pkgshield-supply-chain");
 
   // Silent backwards-compatibility alias for legacy callers of pkgshield_info
